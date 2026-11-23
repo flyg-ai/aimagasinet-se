@@ -1,36 +1,24 @@
 import Link from 'next/link';
-import { to } from '@/lib/links';
 import type { Article } from '@/lib/supabase';
 import { ForetagYrkeSearch, type YrkeLink } from '@/components/ForetagYrkeSearch';
 
-/** B2B entry page for /ai-verktyg/foretag. A navigation hub that points down
- *  two ways: a category grid (by area) and a searchable yrke grid (by role).
- *  The existing editorial SEO body (content_mdx) renders below the grids. */
-
-type CategoryCard = { title: string; href: string; desc: string; icon: string };
-
-const CATEGORIES: CategoryCard[] = [
-  { title: 'Ekonomi & bokföring', href: '/ai-verktyg/ekonomi/', icon: '📊', desc: 'Bokföring, avstämning, bokslut och redovisning.' },
-  { title: 'Marknadsföring', href: '/ai-verktyg/marknadsforing/', icon: '📣', desc: 'Content, SEO, annonser och sociala medier.' },
-  { title: 'Juridik & avtal', href: '/ai-verktyg/juridik/', icon: '⚖️', desc: 'Avtalsgranskning, due diligence och rättsutredning.' },
-  { title: 'Kundservice', href: '/ai-verktyg/kundservice/', icon: '💬', desc: 'Chatbottar, e-postsvar och röst-AI.' },
-  { title: 'Rekrytering & HR', href: '/ai-verktyg/rekrytering/', icon: '🧑‍💼', desc: 'CV-screening, jobbannonser och kandidatmatchning.' },
-  { title: 'CRM', href: '/ai-verktyg/crm/', icon: '🤝', desc: 'Leads, lead scoring, prognoser och automation.' },
-  { title: 'Projektledning', href: '/ai-verktyg/projektledning/', icon: '🗂️', desc: 'Planering, uppgifter och automatiserade flöden.' },
-  { title: 'Sociala medier', href: '/ai-verktyg/sociala-medier/', icon: '📱', desc: 'Schemaläggning, content och analys.' },
-];
+/** B2B entry page for /ai-verktyg/foretag. Leads with the editorial SEO body
+ *  (content_mdx) — tool guidance, startpaket, statistik, GDPR/EU AI Act m.m.
+ *  A searchable yrke grid follows lower on the page as a secondary nav aid.
+ *  The old top-of-page category grid was removed 2026-11-23: it duplicated
+ *  the main /ai-verktyg/ hub 1:1 with zero added content. */
 
 /** Exporterad så MasterHubTemplate (/ai-verktyg/) kan återanvända samma
  *  yrke-sök-sektion — se components/templates/MasterHubTemplate.tsx. */
 export const YRKEN: YrkeLink[] = [
   { label: 'Lärare/pedagog', href: '/ai-verktyg/larare/', kw: 'lärare pedagog skola utbildning undervisning' },
   { label: 'Advokat/jurist', href: '/ai-verktyg/juridik/', kw: 'advokat jurist juridik avtal' },
-  { label: 'Revisor', href: '/ai-verktyg/ekonomi/redovisning/', kw: 'revisor revision ekonomi' },
-  { label: 'Bokförare', href: '/ai-verktyg/ekonomi/bokforing/', kw: 'bokförare bokföring ekonomi' },
+  { label: 'Revisor', href: '/ai-verktyg/redovisning/', kw: 'revisor revision ekonomi' },
+  { label: 'Bokförare', href: '/basta-bokforingsprogram-med-ai-2026/', kw: 'bokförare bokföring ekonomi' },
   { label: 'Marknadsförare', href: '/ai-verktyg/marknadsforing/', kw: 'marknadsförare marknadsföring content seo annonser' },
   { label: 'Säljare', href: '/basta-ai-verktyg-for-salj-2026/', kw: 'säljare försäljning sälj crm account' },
   { label: 'HR-ansvarig', href: '/ai-verktyg/hr/', kw: 'hr personal medarbetare human resources onboarding' },
-  { label: 'Fotograf', href: '/ai-verktyg/foretag/yrke/fotograf-video/', kw: 'fotograf video foto bild film' },
+  { label: 'Fotograf', href: '/ai-verktyg/fotograf/', kw: 'fotograf video foto bild film' },
   { label: 'Designer', href: '/basta-ai-verktyg-for-designers-2026/', kw: 'designer design grafik ui ux' },
   { label: 'Utvecklare', href: '/ai-verktyg/ai-kod-verktyg/', kw: 'utvecklare programmerare kod developer engineer' },
   { label: 'Kundtjänstmedarbetare', href: '/ai-verktyg/kundservice/', kw: 'kundtjänst kundservice support' },
@@ -41,9 +29,8 @@ export function ForetagHubTemplate({ article: a }: { article: Article }) {
   return (
     <article className="bg-page text-fg">
       <Hero />
-      <CategoryGrid />
-      <ForetagYrkeSearch yrken={YRKEN} />
       <EditorialBody html={a.content_mdx} />
+      <ForetagYrkeSearch yrken={YRKEN} />
     </article>
   );
 }
@@ -64,7 +51,7 @@ function Hero() {
         </nav>
 
         <span className="inline-flex items-center gap-2 rounded-full bg-sky-100 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-sky-800">
-          <span aria-hidden>◧</span> B2B · {CATEGORIES.length} kategorier · {YRKEN.length} yrken
+          <span aria-hidden>◧</span> B2B · {YRKEN.length} yrken · uppdaterad november 2026
         </span>
 
         <h1 className="mt-6 max-w-4xl text-balance text-4xl font-black uppercase leading-[1.05] tracking-tight text-fg sm:text-5xl lg:text-6xl">
@@ -72,9 +59,10 @@ function Hero() {
         </h1>
 
         <p className="mt-6 max-w-3xl text-balance text-lg leading-relaxed text-fg-subtle">
-          Hitta rätt AI-verktyg för din verksamhet — sökbart efter både kategori och
-          yrkesroll. Vi testar och rankar AI för svenska företag, från bokföring och
-          juridik till marknadsföring, försäljning och kundservice.
+          Vilka AI-verktyg är faktiskt värda att betala för, och vilka klarar
+          sig på gratisplanen? Vi går igenom verktygen efter användningsområde,
+          vad svensk statistik faktiskt visar om AI-användningen i företag,
+          och vad du behöver tänka på kring GDPR och EU:s AI-förordning.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5 font-mono text-[11px] font-semibold uppercase tracking-wider text-fg-subtle">
@@ -87,42 +75,6 @@ function Hero() {
   );
 }
 
-function CategoryGrid() {
-  return (
-    <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-16">
-      <div className="mb-2 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-sky-700">
-        Hitta verktyg efter kategori
-      </div>
-      <h2 className="mb-8 border-b border-line pb-3 text-3xl font-black uppercase tracking-tight text-fg sm:text-4xl">
-        Verktyg efter kategori
-      </h2>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {CATEGORIES.map((c) => (
-          <Link
-            key={c.href}
-            href={to(c.href)}
-            className="group flex flex-col rounded-xl border border-line bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-xl"
-          >
-            <span
-              aria-hidden
-              className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-sky-50 text-2xl"
-            >
-              {c.icon}
-            </span>
-            <h3 className="text-lg font-black uppercase leading-tight tracking-tight text-fg group-hover:text-sky-700">
-              {c.title}
-            </h3>
-            <p className="mt-2 flex-1 text-sm leading-relaxed text-fg-subtle">{c.desc}</p>
-            <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-sky-600">
-              Utforska <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-            </span>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function EditorialBody({ html }: { html: string | null }) {
   if (!html) return null;
   const clean = html
@@ -131,17 +83,9 @@ function EditorialBody({ html }: { html: string | null }) {
   return (
     <section
       aria-labelledby="editorial"
-      className="mx-auto max-w-3xl px-4 pb-20 pt-4 sm:px-6"
+      className="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6"
     >
-      <div className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.3em] text-sky-700">
-        Redaktionell analys
-      </div>
-      <h2
-        id="editorial"
-        className="mb-8 border-b border-line pb-3 text-3xl font-black uppercase tracking-tight text-fg sm:text-4xl"
-      >
-        AI i svenska B2B-flöden
-      </h2>
+      <h2 id="editorial" className="sr-only">AI för företag — guide</h2>
       <div className="magazine-prose">
         <div
           className="

@@ -6,6 +6,11 @@
 /** @type {{source: string, destination: string, statusCode: number}[]} */
 export const designerFotografRedirects = [
   {
+    "source": "/ai-verktyg/foretag/yrke/fotograf-video",
+    "destination": "/ai-verktyg/fotograf",
+    "statusCode": 301
+  },
+  {
     "source": "/ai-verktyg/foretag/yrke/designer/bildgenerering/midjourney-design",
     "destination": "/ai-verktyg/midjourney",
     "statusCode": 301
