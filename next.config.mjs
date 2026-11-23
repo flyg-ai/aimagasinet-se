@@ -115,6 +115,14 @@ const nextConfig = {
         statusCode: 301,
       },
       {
+        // ai-pa-jobbet omskriven 2026-11-22 (0 klick / 88 visn / pos 35,9 på
+        // 12 mån enligt GSC — fel sökintention). Flyttad fran nested
+        // /ai-guiden/-path till root for battre matchning mot "ai pa jobbet".
+        source: '/ai-guiden/ai-pa-jobbet',
+        destination: '/ai-pa-jobbet',
+        statusCode: 301,
+      },
+      {
         // Felstavad variant ("und" i stället för "och") som aldrig publicerats
         // men ändå fått 26 visningar/90 dagar i GSC — troligen en extern
         // felskriven länk. Svarade 404; fångar in trafiken i stället för att
