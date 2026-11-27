@@ -73,13 +73,14 @@ function Mission() {
         <p>
           AI-Magasinet är Sveriges oberoende magasin om artificiell intelligens.
           Vi skriver för svenska företagare, marknadsförare, utvecklare och
-          professionella som vill förstå AI på riktigt — inte bli sålda på hype.
+          professionella som vill hålla koll på AI-utvecklingen och hitta rätt
+          verktyg för sitt behov.
         </p>
         <p>
-          Vår mission är enkel: <strong>hjälpa svenska läsare välja, använda
-          och dra nytta av AI-verktyg utan brus.</strong> Det betyder att vi
-          testar verktygen själva, rankar dem oberoende, och säger nej när
-          marknadsföringen är överdriven.
+          Fokus ligger på <strong>nyheter och AI-verktyg</strong> — vi har byggt
+          upp ett av Sveriges största bibliotek av AI-verktyg, med oberoende
+          tester och rankningar. Det betyder att vi testar verktygen själva,
+          rankar dem oberoende, och säger nej när marknadsföringen är överdriven.
         </p>
       </div>
     </section>
