@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { to } from '@/lib/links';
-import { CategoryBadge, categoryLabel } from '@/components/CategoryBadge';
+import { CategoryBadge, categoryLabel, NewsNoticeBadge } from '@/components/CategoryBadge';
 import { ArticleCard, type ArticleCardData } from '@/components/ArticleCard';
 import { AuthorAvatar } from '@/components/AuthorAvatar';
 import { JsonLd } from '@/components/JsonLd';
@@ -67,6 +67,9 @@ export async function ArticleTemplate({
   // Share-knappar bara på riktiga nyheter/artiklar (type='post') — inte på
   // verktygsrecensioner eller sidor som också renderas via denna mall.
   const isPost = a.type === 'post';
+  // Oskrivna, snabbt producerade nyhetsnotiser (byline "Redaktionen") får en
+  // neutral badge så läsare kan skilja dem från signerade, researchade artiklar.
+  const isNewsNotice = a.author_slug === 'redaktionen';
 
   // Inject heading ids (→ ToC anchors) and turn standalone internal tool links
   // into cards, in that order so the card transform sees the id-rewritten HTML.
@@ -130,6 +133,11 @@ export async function ArticleTemplate({
               {/* Kategori-badge + lästid överst på bilden */}
               <div className="absolute inset-x-0 top-0 flex flex-wrap items-center gap-2 bg-gradient-to-b from-black/55 to-transparent p-4 sm:p-5">
                 <CategoryBadge slug={a.category} size="sm" />
+                {isNewsNotice && (
+                  <span className="inline-block rounded-sm border border-white/30 bg-black/45 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                    Nyhetsnotis
+                  </span>
+                )}
                 <span className="rounded-full bg-black/45 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
                   {minutes} min läsning
                 </span>
@@ -145,6 +153,7 @@ export async function ArticleTemplate({
           {!a.featured_image && (
             <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1">
               <CategoryBadge slug={a.category} />
+              {isNewsNotice && <NewsNoticeBadge size="sm" />}
               <span className="font-mono text-xs uppercase tracking-wider text-fg-subtle">
                 {minutes} min läsning
               </span>

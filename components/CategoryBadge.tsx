@@ -42,6 +42,25 @@ export function categoryLabel(slug: string): string {
   return LABELS[slug] ?? slug;
 }
 
+/** Neutral "quick news" marker for unsigned redaktionen-posts, so readers
+ *  can tell a same-day news notice apart from a signed, researched piece.
+ *  Not a judgement of quality — just honest about turnaround time. */
+export function NewsNoticeBadge({
+  size = 'md',
+  className = '',
+}: {
+  size?: keyof typeof SIZE;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`inline-block rounded-sm border border-zinc-300 bg-zinc-100 font-mono font-semibold uppercase tracking-wider text-zinc-600 ${SIZE[size]} ${className}`}
+    >
+      Nyhetsnotis
+    </span>
+  );
+}
+
 export function CategoryBadge({
   slug,
   size = 'md',
