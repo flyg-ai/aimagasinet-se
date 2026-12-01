@@ -38,6 +38,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
     languages: { 'sv-SE': '/' },
+    types: { 'application/rss+xml': '/feed.xml' },
   },
   openGraph: {
     siteName: 'AI-Magasinet',
@@ -238,6 +239,7 @@ export default async function RootLayout({
                       kontakt@aimagasinet.se
                     </a>
                   </li>
+                  <li><a href="/feed.xml" className="text-zinc-300 hover:text-white">RSS-flöde</a></li>
                 </ul>
               </nav>
             </div>
