@@ -17,7 +17,9 @@ Standarden ska vara hög varje gång — inte bara när något känns riskabelt.
    dålig UX — bryt isär till separata korta stycken, naturligt i flödet.
 6. **Källänkar till externa sajter** (t.ex. crithit.se): ska vara en riktig käll-hänvisning till vad källan
    faktiskt skriver/skrev — inte en generisk CTA-mening typ "kolla in X för mer". Om osäker på vad källan säger,
-   verifiera (webfetch) innan citering.
+   verifiera (webfetch) innan citering. Varje gång en källa nämns med namn i brödtexten ("enligt TechCrunch",
+   "Google beskriver i ett blogginlägg") ska det vara en riktig länk (nofollow är ok), aldrig bara ren text.
+   Grepa `<a href="http` i content_mdx innan publicering — 0 träffar trots namngivna källor är en bugg.
 7. **SEO-fält**: `seo_title` eget kort fält (~50 tecken), aldrig bara satt till hela artikel-titeln.
 8. **Faktakoll**: aldrig fabricera. Verifiera mot primärkälla/leverantörens egen sajt innan publicering.
 9. **Ton**: läs igenom hela texten och fråga — låter det här som aimagasinet, eller som generisk
