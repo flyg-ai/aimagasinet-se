@@ -67,6 +67,22 @@ const nextConfig = {
     return [
       ...seoTestRedirects.map((r) => ({ ...r, destination: trailing(r.destination) })),
       ...norm([
+      // ai-nyheter-kategorin är en allmän/blandad hink, inte en egen sektor
+      // som de andra 6 — kolliderade namnmässigt med /nyheter (2 st "nyheter").
+      // Egen hubsida bort, artiklarna lever kvar på sina egna slugs.
+      {
+        source: '/kategori/ai-nyheter/',
+        destination: '/nyheter/',
+        statusCode: 301,
+      },
+      // CapCut flyttad ut ur ai-video (produktion) till den nya
+      // video-redigering-hubben (2026-12-03), platt adress som 87% av
+      // övriga /ai-verktyg/*-recensioner (se lib/route-kind.ts).
+      {
+        source: '/ai-verktyg/ai-video/capcut-ai-vklipp/',
+        destination: '/ai-verktyg/capcut-ai-vklipp/',
+        statusCode: 301,
+      },
       // ── Nedlagda verktyg (verifierat september 2026): Play.ht/Play.ai svarar
       //    inte längre på DNS, och Windsurf/Codeium har uppgått i Cognitions
       //    Devin. Duellsidorna är borttagna ur FEATURED_COMPARISONS, så de

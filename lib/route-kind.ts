@@ -197,6 +197,15 @@ export const CURATED_HUB_TOOL_SLUGS: Record<string, string[]> = {
     'topaz-photo-ai', 'remini', 'lets-enhance', 'vanceai', 'fotor',
     'picsart', 'luminar-neo', 'magnific-ai', 'pixlr', 'cutout-pro',
   ],
+
+  // Videoredigering — utskild ur ai-video (2026-12-03) för att separera
+  // produktion (text/bild → video, kvar i ai-video) från redigering av
+  // befintligt videomaterial. Blandar 2 befintliga recensioner (descript,
+  // parent_slug='podcast-ljudredigering'; capcut-ai-vklipp, omflyttad hit)
+  // med 4 nya (parent_slug='video-redigering').
+  '/ai-verktyg/video-redigering': [
+    'descript', 'capcut-ai-vklipp', 'submagic', 'opusclip', 'veed', 'clipchamp',
+  ],
 };
 
 /* Depth-3 subcategory hubs that classify() must treat as 'hub' rather than

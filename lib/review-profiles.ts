@@ -26,6 +26,7 @@ import { CATEGORY_HUB_REVIEW_KNOWN_PRODUKTBILDER } from '@/lib/category-hub-tool
 import { CATEGORY_HUB_REVIEW_KNOWN_FOTO_BILDREDIGERING } from '@/lib/category-hub-tools-foto-bildredigering';
 import { CATEGORY_HUB_REVIEW_KNOWN_AI_BILD_VERKTYG_EXT } from '@/lib/category-hub-tools-ai-bild-verktyg-ext';
 import { CATEGORY_HUB_REVIEW_KNOWN_AI_TEXT_VERKTYG_EXT } from '@/lib/category-hub-tools-ai-text-verktyg-ext';
+import { CATEGORY_HUB_REVIEW_KNOWN_VIDEO_REDIGERING } from '@/lib/category-hub-tools-video-redigering';
 
 
 /* ─── Types ────────────────────────────────────────────────────── */
@@ -153,6 +154,12 @@ export const REVIEW_KNOWN: Record<string, Partial<ReviewProfile>> = {
      Jenni AI) — se lib/category-hub-tools-ai-text-verktyg-ext.ts och
      /ai-verktyg/ai-text-verktyg. */
   ...CATEGORY_HUB_REVIEW_KNOWN_AI_TEXT_VERKTYG_EXT,
+
+  /* Videoredigering — Submagic, OpusClip, VEED, Clipchamp (2026-12-03), se
+     lib/category-hub-tools-video-redigering.ts och /ai-verktyg/video-redigering.
+     CapCut och Descript har sina egna profiler sedan tidigare (yrke-tools-
+     designer-fotograf.ts / category-hub-tools-3.ts). */
+  ...CATEGORY_HUB_REVIEW_KNOWN_VIDEO_REDIGERING,
 
   /* ── Text ─────────────────────────────────────────────── */
   chatgpt: {
