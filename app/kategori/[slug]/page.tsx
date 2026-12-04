@@ -5,7 +5,6 @@ import { supabase } from '@/lib/supabase';
 import { type ArticleCardData } from '@/components/ArticleCard';
 import { CategoryLoadMore } from '@/components/CategoryLoadMore';
 import { to } from '@/lib/links';
-import { readingTimeMinutes } from '@/lib/reading-time';
 import { fetchAuthorsMap, type Author } from '@/lib/authors';
 
 export const revalidate = 3600;

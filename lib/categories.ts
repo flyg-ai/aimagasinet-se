@@ -50,16 +50,15 @@ export async function getCategoryColumns(limit?: number): Promise<Column[]> {
   }
 
   const rows = (data ?? []).filter((c) => !EXCLUDED_SLUGS.has(c.slug));
+  const order = (slug: string) => PREFERRED[slug]?.order ?? 100;
   const columns: Column[] = rows
     .map((c) => ({
       category: c.slug,
       label: c.name,
       headerBg: PREFERRED[c.slug]?.headerBg ?? hashColor(c.slug),
       href: `/kategori/${c.slug}`,
-      _order: PREFERRED[c.slug]?.order ?? 100,
     }))
-    .sort((a, b) => a._order - b._order || a.label.localeCompare(b.label, 'sv'))
-    .map(({ _order, ...col }) => col);
+    .sort((a, b) => order(a.category) - order(b.category) || a.label.localeCompare(b.label, 'sv'));
 
   return limit ? columns.slice(0, limit) : columns;
 }
