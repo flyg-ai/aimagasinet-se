@@ -1,38 +1,35 @@
 import Link from 'next/link';
 import { to } from '@/lib/links';
 import type { ArticleCardData } from '@/components/ArticleCard';
+import { getCategoryColumns } from '@/lib/categories';
 
-type Column = {
-  /** Article category slug — matches the DB. */
-  category: string;
-  /** Display name in the column header. */
-  label: string;
-  /** Tailwind bg-* for the header bar. */
-  headerBg: string;
-  /** Path the header links to (usually /kategori/<slug>). */
-  href: string;
-};
+/** 3-column "Senaste inom varje kategori" strip by default (pass `limit` to
+ *  show more/fewer, e.g. no limit on /nyheter for all sektioner). Columns
+ *  come from the `categories` table (lib/categories.ts) — not hårdkodade,
+ *  så en ny kategori i databasen dyker upp här utan kodändring. Each column
+ *  is a small ranked list of 4 articles in its category. Designed to break
+ *  up a main grid with a dense magazine-style sub-index. */
+export async function CategoryRowsSection({
+  pool,
+  limit = 3,
+  title = '▍ Senaste inom varje kategori',
+}: {
+  pool: ArticleCardData[];
+  limit?: number;
+  title?: string;
+}) {
+  const columns = await getCategoryColumns(limit);
 
-const COLUMNS: Column[] = [
-  { category: 'ai-nyheter',       label: 'AI-Nyheter',          headerBg: 'bg-indigo-600', href: '/kategori/ai-nyheter' },
-  { category: 'teknik-modeller',  label: 'Teknik & Modeller',   headerBg: 'bg-cyan-700',   href: '/kategori/teknik-modeller' },
-  { category: 'ai-sakerhet-etik', label: 'AI-Säkerhet & Etik',  headerBg: 'bg-rose-600',   href: '/kategori/ai-sakerhet-etik' },
-];
-
-/** 3-column "Senaste inom varje kategori" strip. Each column is a small
- *  ranked list of 4 articles in its category. Designed to break up the
- *  homepage's main grid with a dense magazine-style sub-index. */
-export function CategoryRowsSection({ pool }: { pool: ArticleCardData[] }) {
   return (
     <section>
       <div className="mb-6 flex items-baseline justify-between border-b border-line pb-3">
         <h2 className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-fg-muted">
-          ▍ Senaste inom varje kategori
+          {title}
         </h2>
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
-        {COLUMNS.map((col) => {
+        {columns.map((col) => {
           const items = pool.filter((a) => a.category === col.category).slice(0, 4);
           return (
             <article

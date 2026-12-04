@@ -10,7 +10,7 @@ type Item = { href: string; label: string; icon: typeof Home };
 
 const ITEMS: Item[] = [
   { href: '/',                      label: 'Hem',      icon: Home },
-  { href: '/kategori/ai-nyheter',   label: 'Nyheter',  icon: Newspaper },
+  { href: '/nyheter',               label: 'Nyheter',  icon: Newspaper },
   { href: '/ai-verktyg',            label: 'Verktyg',  icon: Wrench },
 ];
 

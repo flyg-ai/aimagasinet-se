@@ -4,14 +4,25 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArticleCard, type ArticleCardData } from '@/components/ArticleCard';
 import { NewsletterBanner } from '@/components/NewsletterBanner';
 
-type FilterKey = 'all' | 'ai-nyheter' | 'teknik-modeller' | 'foretag-aktorer' | 'ai-sakerhet-etik';
+type FilterKey =
+  | 'all'
+  | 'teknik-modeller'
+  | 'foretag-aktorer'
+  | 'ai-sakerhet-etik'
+  | 'forskning-utveckling'
+  | 'lagstiftning-policy'
+  | 'samhalle-paverkan';
 
+// ai-nyheter är en blandad hink utan egen hub (301:ad till /nyheter, se
+// next.config.mjs) — ingen egen pill, de artiklarna syns bara under "Alla".
 const FILTERS: Array<{ key: FilterKey; label: string }> = [
-  { key: 'all',              label: 'Alla' },
-  { key: 'ai-nyheter',       label: 'AI-Nyheter' },
-  { key: 'teknik-modeller',  label: 'Teknik & Modeller' },
-  { key: 'foretag-aktorer',  label: 'Företag & Aktörer' },
-  { key: 'ai-sakerhet-etik', label: 'AI-Säkerhet' },
+  { key: 'all',                  label: 'Alla' },
+  { key: 'teknik-modeller',      label: 'Teknik & Modeller' },
+  { key: 'foretag-aktorer',      label: 'Företag & Aktörer' },
+  { key: 'ai-sakerhet-etik',     label: 'AI-Säkerhet & Etik' },
+  { key: 'forskning-utveckling', label: 'Forskning & Utveckling' },
+  { key: 'lagstiftning-policy',  label: 'Lagstiftning & Policy' },
+  { key: 'samhalle-paverkan',    label: 'Samhälle & Påverkan' },
 ];
 
 type Props = {

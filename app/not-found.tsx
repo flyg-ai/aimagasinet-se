@@ -10,7 +10,7 @@ export const metadata = {
 
 const READ_MORE = [
   { href: '/', icon: '⌂', label: 'Startsidan', desc: 'Dagens ledartiklar, recensioner och guider i en samlad vy.' },
-  { href: '/kategori/ai-nyheter', icon: '▤', label: 'AI-Nyheter', desc: 'Dagens nyheter från den svenska och nordiska AI-scenen.' },
+  { href: '/nyheter', icon: '▤', label: 'AI-Nyheter', desc: 'Dagens nyheter från den svenska och nordiska AI-scenen.' },
   { href: '/ai-verktyg', icon: '🛠', label: 'AI-Verktyg', desc: 'Recensioner och jämförelser av hundratals AI-verktyg.' },
   { href: '/ai-guiden', icon: '📖', label: 'AI-Guiden', desc: 'Nybörjarguider — från vad AI är till hur du kommer igång.' },
 ];
@@ -63,7 +63,7 @@ export default async function NotFound() {
                   <span aria-hidden>⌂</span> Till startsidan
                 </Link>
                 <Link
-                  href="/kategori/ai-nyheter"
+                  href="/nyheter"
                   className="inline-flex items-center gap-2 rounded-xl border border-line bg-page px-6 py-3 text-sm font-bold text-fg transition-colors hover:border-indigo-300 hover:bg-indigo-50"
                 >
                   <span aria-hidden>▤</span> Senaste nyheterna

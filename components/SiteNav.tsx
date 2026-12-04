@@ -32,7 +32,7 @@ type NavItem = {
 };
 
 const NAV: NavItem[] = [
-  { href: '/', label: 'AI-Nyheter' },
+  { href: '/nyheter', label: 'AI-Nyheter' },
   {
     href: '/ai-verktyg',
     label: 'AI-Verktyg',

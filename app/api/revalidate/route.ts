@@ -12,6 +12,7 @@
  */
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
+import { pingIndexNow } from '@/lib/indexnow';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,6 +29,13 @@ export async function POST(req: Request) {
   const paths = url.searchParams.getAll('path').filter((p) => p.startsWith('/'));
   const targets = Array.from(new Set(paths.length ? ['/', ...paths] : ['/']));
   targets.forEach((p) => revalidatePath(p));
+
+  // Bara skarpt på Vercel-produktion — annars pingar lokal/preview-testning
+  // IndexNow med dev-URL:er den inte ens kan nå.
+  if (process.env.VERCEL_ENV === 'production') {
+    const realPaths = targets.filter((p) => p !== '/');
+    if (realPaths.length) void pingIndexNow(realPaths);
+  }
 
   return NextResponse.json({ revalidated: targets, now: Date.now() });
 }

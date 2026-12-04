@@ -99,7 +99,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
+  out.push({
+    url: `${BASE}/nyheter/`,
+    lastModified: now,
+    changeFrequency: 'hourly',
+    priority: 0.9,
+  });
+
   for (const c of categoriesRes.data ?? []) {
+    // ai-nyheter har ingen egen hubsida — 301:ad till /nyheter (next.config.mjs).
+    if (c.slug === 'ai-nyheter') continue;
     out.push({
       url: `${BASE}/kategori/${c.slug}/`,
       lastModified: now,

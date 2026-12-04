@@ -74,9 +74,12 @@ export function CategoryBadge({
 }) {
   if (!slug) return null;
   const p = PALETTE[slug] ?? FALLBACK;
+  // ai-nyheter har ingen egen kategorihub (301:ad till /nyheter, se
+  // next.config.mjs) — länka badgen direkt dit istället för via redirecten.
+  const href = slug === 'ai-nyheter' ? '/nyheter' : `/kategori/${slug}`;
   return (
     <Link
-      href={to(`/kategori/${slug}`)}
+      href={to(href)}
       className={`inline-block rounded-sm border ${p.border} ${p.bg} ${p.text} ${p.hover} font-mono font-semibold uppercase tracking-wider transition-colors ${SIZE[size]} ${className}`}
     >
       {categoryLabel(slug)}
