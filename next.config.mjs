@@ -219,6 +219,23 @@ const nextConfig = {
         statusCode: 301,
       },
       {
+        // AI-agenter-kannibalisering (GSC-granskning 7 dec 2026): guiden hade
+        // 113 impr/0 klick och usla positioner, målet redan bäst trafikerat
+        // (1 klick). Bygg-din-egen-AI-agent-avsnittet flyttat in i
+        // /ai-verktyg/ai-agenter, guiden avpublicerad hit.
+        source: '/ai-guiden/ai-agenter',
+        destination: '/ai-verktyg/ai-agenter',
+        statusCode: 301,
+      },
+      {
+        // Samma kannibalisering: gammal orphan-nyhetspost (apr 2026) som
+        // rankade dåligt (pos 77-90) på "ai agenter"/"ai-agenter" och
+        // konkurrerade med samma målsida.
+        source: '/ai-agenter-2026-vad-det-ar-hur-de-fungerar-och-varfor-de-forandrar-allt',
+        destination: '/ai-verktyg/ai-agenter',
+        statusCode: 301,
+      },
+      {
         // Felaktig kategori-slug (rätt: ai-sakerhet-etik).
         source: '/kategori/ai-sakerhet',
         destination: '/kategori/ai-sakerhet-etik',
