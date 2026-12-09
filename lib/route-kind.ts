@@ -206,6 +206,15 @@ export const CURATED_HUB_TOOL_SLUGS: Record<string, string[]> = {
   '/ai-verktyg/video-redigering': [
     'descript', 'capcut-ai-vklipp', 'submagic', 'opusclip', 'veed', 'clipchamp',
   ],
+
+  // Inredning & rumsplanering — ny kategori (2026-12-09), 7 nya recensioner
+  // (parent_slug='inredning', syntetisk — se scripts/seed-inredning-reviews.ts).
+  // Ingen befintlig recension återanvänd; ingen av verktygen fanns tidigare
+  // på sajten.
+  '/ai-verktyg/inredning': [
+    'interior-ai', 'roomgpt', 'spacely-ai', 'reimagine-home', 'collov-ai',
+    'planner-5d', 'ikea-kreativ',
+  ],
 };
 
 /* Depth-3 subcategory hubs that classify() must treat as 'hub' rather than

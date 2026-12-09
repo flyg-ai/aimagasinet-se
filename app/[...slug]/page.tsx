@@ -130,7 +130,11 @@ async function getHubChildren(parentSlug: string): Promise<HubChild[]> {
 async function getCuratedChildren(slugs: string[]): Promise<HubChild[]> {
   const tryQuery = async (withAffiliate: boolean) => {
     const cols = CARD_COLS + (withAffiliate ? ',affiliate_url' : '') + ',content_mdx';
-    return supabase.from('articles').select(cols).in('slug', slugs).not('published_at', 'is', null);
+    let q = supabase.from('articles').select(cols).in('slug', slugs);
+    // Dev-undantag (samma mönster som notFound-checken ovan): låter en lokalt
+    // granskad hub visa sin topplista även innan recensionerna publiceras.
+    if (process.env.NODE_ENV !== 'development') q = q.not('published_at', 'is', null);
+    return q;
   };
   let { data, error } = await tryQuery(true);
   if (error && /affiliate_url/.test(error.message)) {

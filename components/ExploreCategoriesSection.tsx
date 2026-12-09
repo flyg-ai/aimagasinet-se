@@ -8,7 +8,7 @@ import {
   Globe, Presentation, Mic, Share2, ListChecks, ShoppingCart, Languages, FileText,
   MessageSquare, Speech, Headphones, Zap, Mail, Handshake, BarChart3, GraduationCap,
   ShieldCheck, Scale, Headset, Megaphone, UserPlus, PenTool, Wallet, Hash, TrendingUp, Wand2, Receipt,
-  Camera, Package, Captions, Terminal, Users, School,
+  Camera, Package, Captions, Terminal, Users, School, Sofa,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -134,6 +134,8 @@ const CARDS: Card[] = [
   { href: '/ai-verktyg/vibe-coding', title: 'AI för vibe coding', icon: Terminal, bg: 'https://dhsilzbxbimobgcnlilj.supabase.co/storage/v1/object/public/featured-images/2026/11/vibe-coding.webp', fallbackGradient: 'bg-gradient-to-br from-emerald-500 to-teal-800' },
   { href: '/ai-verktyg/hr', title: 'AI för HR', icon: Users, bg: 'https://dhsilzbxbimobgcnlilj.supabase.co/storage/v1/object/public/featured-images/2026/11/hr.webp', fallbackGradient: 'bg-gradient-to-br from-amber-600 to-red-800' },
   { href: '/ai-verktyg/larare', title: 'AI för lärare', icon: School, bg: 'https://dhsilzbxbimobgcnlilj.supabase.co/storage/v1/object/public/featured-images/2026/11/larare.webp', fallbackGradient: 'bg-gradient-to-br from-emerald-600 to-green-800' },
+  // Ny kategori (2026-12-09) — saknar foto ännu, gradient-fallback tills vidare.
+  { href: '/ai-verktyg/inredning', title: 'AI för inredning', icon: Sofa, bg: null, fallbackGradient: 'bg-gradient-to-br from-amber-600 to-orange-900' },
 ];
 
 /** Quick-jump category cards under the hero. Desktop (lg+) shows the first

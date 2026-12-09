@@ -27,6 +27,7 @@ import { CATEGORY_HUB_REVIEW_KNOWN_FOTO_BILDREDIGERING } from '@/lib/category-hu
 import { CATEGORY_HUB_REVIEW_KNOWN_AI_BILD_VERKTYG_EXT } from '@/lib/category-hub-tools-ai-bild-verktyg-ext';
 import { CATEGORY_HUB_REVIEW_KNOWN_AI_TEXT_VERKTYG_EXT } from '@/lib/category-hub-tools-ai-text-verktyg-ext';
 import { CATEGORY_HUB_REVIEW_KNOWN_VIDEO_REDIGERING } from '@/lib/category-hub-tools-video-redigering';
+import { CATEGORY_HUB_REVIEW_KNOWN_INREDNING } from '@/lib/category-hub-tools-inredning';
 
 
 /* ─── Types ────────────────────────────────────────────────────── */
@@ -160,6 +161,7 @@ export const REVIEW_KNOWN: Record<string, Partial<ReviewProfile>> = {
      CapCut och Descript har sina egna profiler sedan tidigare (yrke-tools-
      designer-fotograf.ts / category-hub-tools-3.ts). */
   ...CATEGORY_HUB_REVIEW_KNOWN_VIDEO_REDIGERING,
+  ...CATEGORY_HUB_REVIEW_KNOWN_INREDNING,
 
   /* ── Text ─────────────────────────────────────────────── */
   chatgpt: {
