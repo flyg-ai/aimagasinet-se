@@ -338,7 +338,10 @@ export const CATEGORIES: MasterHubCategoryEntry[] = [
     group: 'Produktivitet & dokument',
   },
   {
-    href: '/ai-verktyg/e-handel',
+    // Ingen HubTemplate-sida — hubben /ai-verktyg/e-handel 301:ades till
+    // long-form-artikeln /basta-ai-for-e-handel-2026 (10 dec 2026), samma
+    // mönster som SEO-formattestet ovan. Kortet länkar dit direkt.
+    href: '/basta-ai-for-e-handel-2026',
     title: 'AI för e-handel',
     description: 'Shopify, Klaviyo, Tidio — konvertering och personalisering.',
     icon: '🛒',

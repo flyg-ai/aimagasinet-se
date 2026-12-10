@@ -164,6 +164,17 @@ export const seoTestRedirects = [
     statusCode: 301,
   },
 
+  // ── Test 11: e-handel (10 december 2026) ────────────────────────
+  // /ai-verktyg/e-handel låg på position ~46 med 412 exponeringar/0 klick
+  // per 90 dagar. Samma mönster som SEO/bokförings-testerna: hub →
+  // long-form-artikel med egna recenserade verktyg, per-kategori-toplistor
+  // och en egen slug som matchar sökfrasen.
+  {
+    source: '/ai-verktyg/e-handel',
+    destination: '/basta-ai-for-e-handel-2026',
+    statusCode: 301,
+  },
+
   // ── Test 10: utvecklare → konsolidering (6 november 2026) ────────
   // /ai-verktyg/ai-kod-verktyg/utvecklare var en djupt nästlad
   // arbetsflödesguide ("så jobbar du som utvecklare") med bara 39
