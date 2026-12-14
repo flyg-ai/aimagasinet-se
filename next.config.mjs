@@ -328,6 +328,13 @@ const nextConfig = {
         statusCode: 301,
       },
       {
+        // Samma bytte-slug-fall som ovan, men för den nakna hub-länken utan
+        // verktygsnamn (saknades — gav 404, hittad 2026-12-14).
+        source: '/ai-verktyg/ai-kod',
+        destination: '/ai-verktyg/ai-kod-verktyg',
+        statusCode: 301,
+      },
+      {
         // Ljud-hubben bytte slug ai-ljud-musik → ai-ljud-och-musik.
         source: '/ai-verktyg/ai-ljud-musik',
         destination: '/ai-verktyg/ai-ljud-och-musik',
