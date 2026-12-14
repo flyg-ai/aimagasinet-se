@@ -19,7 +19,7 @@ import type { LucideIcon } from 'lucide-react';
  *  DB-fråga i rendern, eftersom sidan är statisk mellan deployer. Stäm av mot
  *  `select count(*) from articles where type='page' and path like '/ai-verktyg/%'
  *  and parent_slug is not null and published_at is not null` vid uppdatering. */
-export const MASTER_HUB_TOOL_COUNT = 314;
+export const MASTER_HUB_TOOL_COUNT = 438;
 
 /** Master hub for /ai-verktyg — lands users at a curated category grid that
  *  fans out to all sub-hubs. The article's content_mdx still renders below

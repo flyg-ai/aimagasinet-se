@@ -26,6 +26,8 @@ export type NewsletterContent = {
   swedishAngle: { title: string; body: string };
   /** Något läsaren kan testa på fem minuter. */
   tryThis: { title: string; body: string };
+  /** Redaktionens egen reflektion över veckan. Valfri — inte varje nummer behöver en. */
+  editorsNote?: { title: string; body: string };
 };
 
 export type Newsletter = {
@@ -74,6 +76,9 @@ export function renderNewsletterHtml(c: NewsletterContent): string {
     `<p>${esc(c.swedishAngle.body)}</p>`,
     `<h2>${esc(c.tryThis.title)}</h2>`,
     `<p>${esc(c.tryThis.body)}</p>`,
+    ...(c.editorsNote
+      ? [`<h2>${esc(c.editorsNote.title)}</h2>`, `<p>${esc(c.editorsNote.body)}</p>`]
+      : []),
   ].join('\n');
 }
 
@@ -87,6 +92,8 @@ export function newsletterWordCount(c: NewsletterContent): number {
     c.swedishAngle?.body,
     c.tryThis?.title,
     c.tryThis?.body,
+    c.editorsNote?.title,
+    c.editorsNote?.body,
   ].filter(Boolean) as string[];
   return parts.join(' ').split(/\s+/).filter(Boolean).length;
 }

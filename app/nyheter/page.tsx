@@ -19,7 +19,7 @@ const POOL_SIZE = 80;
 const canonical = '/nyheter/';
 
 export const metadata: Metadata = {
-  title: 'AI-Nyheter — alla nyheter om AI på svenska',
+  title: 'AI-Nyheter — Det senaste inom artificiell intelligens',
   description:
     'Alla AI-nyheter på AI-Magasinet samlade på ett ställe: teknik & modeller, säkerhet & etik, lagstiftning, forskning, företag och samhällspåverkan. Uppdateras löpande.',
   alternates: {
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     languages: { 'sv-SE': canonical },
   },
   openGraph: {
-    title: 'AI-Nyheter — alla nyheter om AI på svenska',
+    title: 'AI-Nyheter — Det senaste inom artificiell intelligens',
     description: 'Alla AI-nyheter på AI-Magasinet samlade på ett ställe, uppdelat per ämnesområde.',
     url: canonical,
     type: 'website',
