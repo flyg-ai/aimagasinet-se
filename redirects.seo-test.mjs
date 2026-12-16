@@ -36,6 +36,16 @@ export const seoTestSupersededSources = new Set([
 ]);
 
 export const seoTestRedirects = [
+  // ── Test 12: chatgpt-vs-claude-vs-gemini (16 december 2026) ─────
+  // Gamla jämförelsen nämnde Claude Sonnet 4.6 och Gemini 2.5 Pro — helt
+  // omoderna modeller (nu Claude Fable 5.2, GPT-6.2 Astra, Gemini 4 Live).
+  // Ny artikel med aktuella modeller och en svenska-språk-vinkel, 301:ad hit.
+  {
+    source: '/chatgpt-vs-claude-vs-gemini-2026',
+    destination: '/vilken-ai-ar-bast-pa-svenska-chatgpt-claude-gemini-2026',
+    statusCode: 301,
+  },
+
   // ── Test 1: SEO-verktyg (1 september 2026) ──────────────────────
   {
     source: '/ai-verktyg/marknadsforing/seo',
