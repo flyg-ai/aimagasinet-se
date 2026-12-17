@@ -8,8 +8,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        // Keep API routes, Next.js internals and the admin page out of search.
-        disallow: ['/api/', '/_next/', '/admin/', '/go/'],
+        // Keep API routes and the admin page out of search. Do NOT disallow
+        // /_next/ — that blocks Google from fetching the CSS/JS needed to
+        // render the page, which breaks how Googlebot sees the page (found
+        // 2026-12-17: Search Console's render test showed unstyled HTML
+        // because /_next/static/*.css and *.js were blocked here).
+        disallow: ['/api/', '/admin/', '/go/'],
       },
     ],
     sitemap: `${BASE}/sitemap.xml`,
