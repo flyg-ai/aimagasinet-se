@@ -30,6 +30,27 @@ Standarden ska vara hög varje gång — inte bara när något känns riskabelt.
 Review-steg (från tidigare regel, gäller fortfarande): visa alltid en sammanfattning för godkännande innan
 `published_at` sätts live för en batch, även om allt ovan är grönt.
 
+## Skriv så att AI-svar kan förstå och citera oss (gäller allt nytt innehåll)
+
+Matcha inte bara en sökintention. Beskriv tydligt svaren på de frågor en läsare kan ha om ämnet, så att både
+läsaren och AI-svaren (AI Overviews, AI Mode, ChatGPT, Perplexity) får dem rätt. Var extremt noggrann med hur
+saker uttrycks.
+
+1. **Frågorna först.** Lista innan skrivandet vad läsaren rimligen undrar, inklusive följdfrågor, och besvara det
+   i samma artikel. Skapa inte en sida per frågevariant — görs det för att påverka ranking eller AI-svar bryter
+   det mot Googles spamregler.
+2. **Svaret först i varje avsnitt**, sedan förklaringen.
+3. **Meningar som håller på egen hand.** Namnge bolag, produkt och datum. Undvik "det", "de" och "bolaget" när det
+   är oklart vad som avses.
+4. **Exakta påståenden.** Vem, vad, när och hur mycket, med länkad källa. Håll isär fakta och vår analys.
+5. **Beskrivande rubriker** före ordlekar. Rubriken ska säga vad avsnittet svarar på.
+6. **Något eget i varje artikel:** ett test, en jämförelse eller en svensk vinkel. Upprepa inte bara vad andra
+   redan har skrivit.
+
+Sökintention och vanlig SEO gäller fortfarande: Googles AI-svar bygger på samma ranking- och kvalitetssystem.
+Lägg inte tid på llms.txt, särskild schema-markup för AI, uppstyckad text eller en särskild "AI-stil" för Googles
+skull. Källa: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+
 ## GitHub-konto vid push
 
 `flyg-ai` (se globala CLAUDE.md för övriga projekt-konton).
