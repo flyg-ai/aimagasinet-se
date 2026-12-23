@@ -70,7 +70,7 @@ export const CURATED_HUB_TOOL_SLUGS: Record<string, string[]> = {
   // ingen flytt/dubblett av Notions egen recension (nov 2026, content-
   // refresh-rundan).
   '/ai-verktyg/projektledning': [
-    'asana-ai', 'basecamp-ai', 'clickup-ai', 'jira-ai', 'linear-ai',
+    'asana-ai', 'clickup-ai', 'jira-ai', 'linear-ai',
     'monday-ai', 'motion', 'trello-ai', 'notion-ai',
   ],
   // Samma content-refresh-runda (nov 2026): 'workflows' är en generisk
@@ -116,7 +116,7 @@ export const CURATED_HUB_TOOL_SLUGS: Record<string, string[]> = {
     'podcastle', 'alitu', 'headliner', 'buzzsprout-ai',
   ],
   '/ai-verktyg/produktivitet': [
-    'notion-ai', 'obsidian-ai', 'mem-ai', 'reclaim-ai', 'todoist-ai',
+    'notion-ai', 'obsidian-ai', 'reclaim-ai', 'todoist-ai',
     // cron uppgick i Notion Calendar (Notion förvärvade Cron 2022) — ersatt
     // av Vimcal 2026-11-16.
     'sunsama', 'motion', 'akiflow', 'vimcal', 'reflect',
@@ -180,11 +180,11 @@ export const CURATED_HUB_TOOL_SLUGS: Record<string, string[]> = {
     'sonix', 'trint', 'rev-com', 'happy-scribe', 'notta', 'assemblyai', 'deepgram',
   ],
 
-  // Produktbilder — blandar 1 befintlig recension (removebg-bredig under
-  // ai-bild-verktyg, behåller sitt parent_slug) med 9 nya (parent_slug=
-  // 'produktbilder', syntetisk — se scripts/seed-produktbilder-reviews.ts).
+  // Produktbilder — 9 recensioner (parent_slug='produktbilder', syntetisk —
+  // se scripts/seed-produktbilder-reviews.ts). Remove.bg borttagen i december
+  // 2026, se redirects.retired.mjs.
   '/ai-verktyg/produktbilder': [
-    'removebg-bredig', 'photoroom', 'pebblely', 'bria', 'pixelcut',
+    'photoroom', 'pebblely', 'bria', 'pixelcut',
     'flair-ai', 'claid-ai', 'botika', 'pixc', 'autoretouch',
   ],
 

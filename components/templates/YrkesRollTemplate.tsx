@@ -278,7 +278,7 @@ const SPEC_BY_SLUG: Record<string, YrkesRollSpec> = {
     topPicks: [
       { label: 'Bildredigering',       brand: 'Luminar Neo AI', href: '/ai-verktyg/luminar-neo' },
       { label: 'Upscale',              brand: 'Topaz Photo AI', href: '/ai-verktyg/topaz-photo-ai' },
-      { label: 'Bakgrundsborttagning', brand: 'Remove.bg',      href: '/ai-verktyg/removebg-bredig' },
+      { label: 'Bakgrundsborttagning', brand: 'Photoroom',      href: '/ai-verktyg/photoroom' },
       { label: 'Videoklippning',       brand: 'CapCut AI',      href: '/ai-verktyg/ai-video/capcut-ai-vklipp' },
       { label: 'Videoklippning',       brand: 'Canva Video',    href: '/ai-verktyg/canva-ai' },
       { label: 'Foto-AI',              brand: 'Adobe Firefly',  href: '/ai-verktyg/adobe-firefly' },

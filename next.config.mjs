@@ -4,6 +4,7 @@ import { flattenRedirects } from './redirects.flatten.generated.mjs';
 import { dedupRedirects } from './redirects.dedup.generated.mjs';
 import { cronDupeRedirects } from './redirects.cron-dupes.mjs';
 import { seoTestRedirects, seoTestSupersededSources } from './redirects.seo-test.mjs';
+import { retiredRedirects, resolveRetired } from './redirects.retired.mjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -63,8 +64,10 @@ const nextConfig = {
       list
         .filter((r) => !pointsAtDead(r.destination))
         .filter((r) => !superseded(r.source))
-        .map((r) => ({ ...r, destination: trailing(r.destination) }));
+        .map((r) => ({ ...r, destination: trailing(resolveRetired(r.destination)) }));
     return [
+      // Borttagna sidor december 2026, se redirects.retired.mjs.
+      ...retiredRedirects.map((r) => ({ ...r, destination: trailing(r.destination) })),
       ...seoTestRedirects.map((r) => ({ ...r, destination: trailing(r.destination) })),
       ...norm([
       // ai-nyheter-kategorin är en allmän/blandad hink, inte en egen sektor

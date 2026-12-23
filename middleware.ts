@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { GONE_SLUGS } from './redirects.retired.mjs';
 
 /**
  * 410 Gone för WP-skräp som Google Search Console rapporterar som 404.
@@ -51,6 +52,8 @@ const DEAD_TOOL_SLUGS = new Set([
   // cron uppgick i Notion Calendar (Notion förvärvade Cron 2022) — ersatt av
   // Vimcal 2026-11-16.
   'cron',
+  // Borttagna sidor utan ersättare, se redirects.retired.mjs.
+  ...GONE_SLUGS,
 ]);
 
 function gone() {

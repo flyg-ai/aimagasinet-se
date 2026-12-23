@@ -84,7 +84,6 @@ export const CURATED_PURPOSE_TOOLS: Record<string, string[]> = {
   'bing-image-creator': ['bild-gratis', 'bild-koncept', 'bild-sociala'],
   'flux': ['bild-foto', 'bild-avancerat', 'bild-produkt'],
   'looka-design': ['bild-logo'],
-  'removebg-bredig': ['bild-produkt', 'bild-redigering', 'bild-reklam'],
 
   // ai-text-verktyg
   'gptzero': ['text-detektering'],
