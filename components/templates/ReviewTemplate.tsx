@@ -373,6 +373,8 @@ function Verdict({
   profile: ReviewProfile;
   excerpt: string | null;
 }) {
+  // Bara verktygets egen ingress visas — ingen generell omdömestext här.
+  if (!excerpt && profile.label !== 'Nedlagd') return null;
   return (
     <section className="mt-10">
       <Eyebrow>Redaktionens dom</Eyebrow>
@@ -387,13 +389,7 @@ function Verdict({
             tidigare form. Recensionen nedan ligger kvar som referens — den beskriver
             produkten som den en gång var, inte dagens läge.
           </>
-        ) : (
-          <>
-            {toolName} levererar en konsekvent stark upplevelse i AI-Magasinets test.
-            Vår sammanvägda bedömning placerar verktyget tydligt i premiumklassen för
-            sin kategori — särskilt om du värdesätter {profile.useCases[0]?.toLowerCase() ?? 'kvalitet'}.
-          </>
-        )}
+        ) : null}
       </p>
     </section>
   );
@@ -648,7 +644,7 @@ function BottomCta({
               Redo att testa {toolName}?
             </h3>
             <p className="mt-1 text-sm text-fg-subtle">
-              {profile.offer.title} — inget kreditkort krävs.
+              {profile.offer.title}
             </p>
           </div>
         </div>
